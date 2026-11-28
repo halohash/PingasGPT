@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="theme-color" content="#222222">
+    <title>PingasGPT - Messaging</title>
+    <link rel="stylesheet" href="/client/icsmsg.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="/script.js"></script>
+    <script src="/client/icsmsg.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+
+        <header class="action-bar">
+            <button class="back-button" id="backButton" aria-label="Back">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+
+            <div class="contact-avatar">
+                <img src="/pingasgpt.png" alt="">
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-name">PingasGPT</div>
+                <div class="contact-status" id="contactStatus">Messaging</div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="newConversationButton" aria-label="New conversation" title="New conversation">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14l4-4h12c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 8h-5v5h-2v-5H6V9h5V4h2v5h5v2z"/>
+                    </svg>
+                </button>
+
+                <button id="overflowButton" aria-label="More options" title="More options">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="overflow-menu" id="overflowMenu">
+                <button data-action="new">New conversation</button>
+                <button data-action="clear">Clear conversation</button>
+                <div class="menu-divider"></div>
+                <button data-action="stats">About PingasGPT</button>
+            </div>
+        </header>
+
+        <main class="chat-area" id="chatArea">
+            <div class="message-list" id="messageList"></div>
+        </main>
+
+        <div class="typing-area" id="typingArea" hidden>
+            <div class="typing-avatar">
+                <img src="/pingasgpt.png" alt="">
+            </div>
+            <div class="typing-content">
+                <div class="typing-label">PingasGPT is typing</div>
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+
+        <form class="input-bar" id="messageForm">
+            <div class="input-wrapper">
+                <textarea
+                    id="msgInput"
+                    class="msg-input"
+                    placeholder="Type message"
+                    rows="1"
+                    autocomplete="off"
+                    aria-label="Message"
+                ></textarea>
+            </div>
+
+            <button type="submit" class="send-button" id="sendBtn" aria-label="Send">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 21 23 12 2 3v7l15 2-15 2v7z"/>
+                </svg>
+            </button>
+        </form>
+
+        <div class="dialog-overlay" id="dialogOverlay" hidden>
+            <div class="dialog">
+                <div class="dialog-title" id="dialogTitle"></div>
+                <div class="dialog-content" id="dialogContent"></div>
+                <div class="dialog-actions">
+                    <button id="dialogCancel">CANCEL</button>
+                    <button id="dialogConfirm">OK</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
