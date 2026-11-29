@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Pingas</title>
+<link rel="stylesheet" href="/client/editor.css">
+</head>
+<body>
+
+<div class="app">
+    <header>
+        <div class="header-title">More Pingas</div>
+        <div class="header-subtitle">PingasGPT Code Editor</div>
+    </header>
+
+    <main>
+        <div class="editor-label">
+            <span>YOUR CODE</span>
+            <span id="charCount">0 characters</span>
+        </div>
+
+        <textarea
+            id="codeInput"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            placeholder="Paste or type your code here..."
+        ></textarea>
+
+        <div class="editor-info">
+            <span id="status">Ready</span>
+            <button id="clearButton" type="button">CLEAR</button>
+        </div>
+
+        <div id="error" role="status"></div>
+    </main>
+
+    <footer>
+        <button id="morePingas" type="button">
+            MORE PINGAS
+        </button>
+    </footer>
+</div>
+
+<script src="/script.js"></script>
+<script src="/client/editor.js" defer></script>
+</body>
+</html>

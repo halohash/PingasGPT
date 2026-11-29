@@ -1,0 +1,167 @@
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #303030;
+    color: #fff;
+    font-family: Roboto, "Arial", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+}
+
+.app {
+    width: 100%;
+    max-width: 900px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #303030;
+}
+
+header {
+    height: 64px;
+    min-height: 64px;
+    padding: 10px 16px;
+    background: #212121;
+    border-bottom: 2px solid #33b5e5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.header-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.header-subtitle {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 3px;
+}
+
+main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 14px;
+    gap: 10px;
+}
+
+.editor-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #33b5e5;
+    font-weight: bold;
+}
+
+#charCount {
+    color: #888;
+    font-weight: normal;
+}
+
+textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 100px;
+    resize: none;
+    border: 1px solid #555;
+    outline: none;
+    border-radius: 2px;
+    padding: 14px;
+    background: #212121;
+    color: #eee;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    tab-size: 4;
+}
+
+textarea:focus {
+    border-color: #33b5e5;
+}
+
+textarea::placeholder {
+    color: #777;
+}
+
+.editor-info {
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #999;
+}
+
+button {
+    border: 0;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: Roboto, Arial, sans-serif;
+    font-weight: bold;
+}
+
+#clearButton {
+    padding: 7px 12px;
+    background: transparent;
+    color: #33b5e5;
+}
+
+#clearButton:active {
+    background: #444;
+}
+
+#error {
+    font-size: 12px;
+    color: #ff5252;
+    min-height: 16px;
+}
+
+footer {
+    padding: 12px 14px;
+    background: #212121;
+    border-top: 1px solid #444;
+}
+
+#morePingas {
+    width: 100%;
+    height: 48px;
+    background: #33b5e5;
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 4px #0006;
+}
+
+#morePingas:active {
+    background: #0099cc;
+    box-shadow: none;
+}
+
+#morePingas:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+@media (min-width: 700px) {
+    main {
+        padding: 20px;
+    }
+
+    footer {
+        padding: 14px 20px;
+    }
+}
