@@ -97,11 +97,20 @@
 
         while ((match = regex.exec(code))) {
             const quote = match[1];
-            const value = match[2];
+const value = match[2];
 
-            if (quote === "`" && /\$\{/.test(value)) {
-                continue;
-            }
+const before = code.slice(0, match.index);
+const trimmedBefore = before.trimEnd();
+
+if (/^\s*use strict\s*;?\s*$/.test(value)) {
+    continue;
+}
+
+if (
+    /(?:getElementById|getElementsByClassName|getElementsByName|getElementsByTagName|querySelector|querySelectorAll)\s*\(\s*$/.test(trimmedBefore)
+) {
+    continue;
+}
 
             strings.push({
                 start: match.index,
@@ -180,7 +189,7 @@
     }
 
 function buildEditingPrompt(strings) {
-    return strings.map(item => item.value);
+    return strings.map(item => String(item.value));
 }
 
     function parseEditedStrings(result, count) {
@@ -233,20 +242,24 @@ function buildEditingPrompt(strings) {
         }
 
         const prompts = buildEditingPrompt(strings);
-        const edited = [];
+const edited = [];
 
-        for (let i = 0; i < prompts.length; i++) {
-            status.textContent =
-                "Editing string " + (i + 1) + " of " + prompts.length + "...";
+for (let i = 0; i < prompts.length; i++) {
+    status.textContent =
+        "Editing string " + (i + 1) + " of " + prompts.length + "...";
 
-            const result = await engine.ask(prompts[i]);
+    const result = await engine.ask(String(prompts[i]));
 
-            if (typeof result !== "string" || !result.trim()) {
-                throw new Error("PingasGPT returned an empty string.");
-            }
+    console.log("Input:", prompts[i]);
+    console.log("PingasGPT output:", result);
 
-            edited.push(result.trim());
-        }
+    if (typeof result !== "string" || !result.trim()) {
+        edited.push(strings[i].value);
+        continue;
+    }
+
+    edited.push(result.trim());
+}
 
         input.value = replaceStrings(code, strings, edited);
         updateCount();
