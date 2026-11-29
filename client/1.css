@@ -355,7 +355,7 @@ footer {
         padding: 0 4px;
     }
 }
-ul.list>li>a {
+ul.list>li {
   display: flex;
   flex-direction: column;
   justify-content: center;
