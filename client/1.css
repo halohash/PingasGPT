@@ -369,3 +369,6 @@ ul.list>li {
   user-select: none;
   transition: background-color 0.1s ease-out;
 }
+ul.list>li>a {
+  text-decoration: none;
+}
