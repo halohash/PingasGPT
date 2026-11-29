@@ -37,10 +37,10 @@ window.PingasConfig = {}
                 associationWindow: 4,
                 minimumAssociation: 1,
                 learningRate: 1,
-                maximumMemory: 500,
-                maximumHistory: 100,
-                maximumSentenceLength: 45,
-                generationLength: 55,
+                maximumMemory: Number.MAX_SAFE_INTEGER/2,
+                maximumHistory: Number.MAX_SAFE_INTEGER/2,
+                maximumSentenceLength: window.senlen || 45,
+                generationLength: window.genlen || 55,
                 temperature: 0.8
             };
         }
@@ -67,7 +67,8 @@ removeRepeatedStart(text, query) {
         
         async load() {
             try {
-                const response = await fetch(window.PingasConfig.prompturl || "https://pingasgpt.pages.dev/prompt.txt", {
+                if (window.disableprompt !== true) {
+                    const response = await fetch(window.prompturl || window.PingasConfig.prompturl || "https://pingasgpt.pages.dev/prompt.txt", {
                     cache: "no-cache"
                 });
 
@@ -83,6 +84,7 @@ removeRepeatedStart(text, query) {
                 this.loaded = true;
 
                 return this;
+               }
             } catch (error) {
                 console.error("PingasGPT loading error:", error);
                 throw error;
