@@ -21,7 +21,7 @@
     let dialogCallback = null;
 
     const userAvatar = "/profile.png";
-    const botAvatar = "/pingasgpt.png";
+    const botAvatar = "/res/ic_apple.png";
 
     function getCurrentTime(timestamp = Date.now()) {
         const date = new Date(timestamp);

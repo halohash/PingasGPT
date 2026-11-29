@@ -6,6 +6,7 @@ window.PingasConfig.prompturl = window.localStorage.getItem("gptprompt") || "htt
     const chat = $("chat");
     const input = $("messageInput");
     const sendButton = $("sendButton");
+    const expButton = $("experimentsButton");
 
     let ready = false;
     let busy = false;
@@ -219,7 +220,7 @@ window.PingasConfig.prompturl = window.localStorage.getItem("gptprompt") || "htt
 
         addMessage("assistant", report);
     });
-
+        expButton.addEventListener("click",()=>{window.location.replace("/experiments.html")})
     initialize();
 
 })();
