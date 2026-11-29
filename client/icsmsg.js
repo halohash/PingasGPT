@@ -458,7 +458,7 @@
         if (overflowMenu.classList.contains("open")) {
             overflowMenu.classList.remove("open");
         } else {
-            msgInput.blur();
+            window.location.replace("/experiments.html")
         }
     });
 
