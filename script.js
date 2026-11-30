@@ -551,7 +551,8 @@ return response;
 
         
         async ask(message) {
-            if (!this.loaded) {
+            try {
+                if (!this.loaded) {
                 await this.load();
             }
 
@@ -573,6 +574,9 @@ return response;
             
             let response = this.respond(message);
 
+            if (message.toLowerCase().includes("bite my shiny metal ass") || message.toLowerCase().includes("futurama") || response.toLowerCase().includes("bite my shiny metal ass") || response.toLowerCase().includes("futurama")) {
+                throw new TypeError("bite my shiny metal ass.");
+            }
             
             if (response) {
                 this.learn(response, "assistant");
@@ -589,6 +593,10 @@ return response;
                     0,
                     this.history.length - this.settings.maximumHistory
                 );
+            }
+            } catch(x) {
+                this.learn(x, "errormsg");
+                return "error: " + x;
             }
 
             return response;
