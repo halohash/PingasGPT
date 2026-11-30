@@ -571,13 +571,6 @@ return response;
                 content: message,
                 time: Date.now()
             });
-
-            
-            
-
-            if (message.toLowerCase().includes("bite my shiny metal ass") || message.toLowerCase().includes("futurama") || response.toLowerCase().includes("bite my shiny metal ass") || response.toLowerCase().includes("futurama")) {
-                throw new TypeError("bite my shiny metal ass.");
-            }
             
             if (response) {
                 this.learn(response, "assistant");
