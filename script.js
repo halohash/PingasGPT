@@ -551,6 +551,7 @@ return response;
 
         
         async ask(message) {
+            let response = this.respond(message);
             try {
                 if (!this.loaded) {
                 await this.load();
@@ -572,7 +573,7 @@ return response;
             });
 
             
-            let response = this.respond(message);
+            
 
             if (message.toLowerCase().includes("bite my shiny metal ass") || message.toLowerCase().includes("futurama") || response.toLowerCase().includes("bite my shiny metal ass") || response.toLowerCase().includes("futurama")) {
                 throw new TypeError("bite my shiny metal ass.");
