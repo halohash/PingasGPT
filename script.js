@@ -65,12 +65,22 @@ removeRepeatedStart(text, query) {
     return text.trim();
 }
         
-        async load() {
-            try {
-                if (window.disableprompt !== true) {
-                    const response = await fetch(window.prompturl || window.PingasConfig.prompturl || "https://pingasgpt.pages.dev/prompt.txt", {
-                    cache: "no-cache"
-                });
+
+async load() {
+    if (this.loaded) return this;
+
+    if (this.loading) {
+        return this.loading;
+    }
+
+    this.loading = (async () => {
+        try {
+            if (window.disableprompt !== true) {
+                const response = await fetch(
+                    window.prompturl ||
+                    window.PingasConfig.prompturl ||
+                    "https://pingasgpt.pages.dev/prompt.txt"
+                );
 
                 if (!response.ok) {
                     throw new Error(
@@ -79,17 +89,21 @@ removeRepeatedStart(text, query) {
                 }
 
                 this.prompt = await response.text();
-
                 this.learn(this.prompt, "system");
-                this.loaded = true;
-
-                return this;
-               }
-            } catch (error) {
-                console.error("PingasGPT loading error:", error);
-                throw error;
             }
+
+            this.loaded = true;
+            return this;
+        } catch (error) {
+            console.error("PingasGPT loading error:", error);
+            this.loading = null;
+            throw error;
         }
+    })();
+
+    return this.loading;
+}
+
 
         
         tokenize(text) {
@@ -550,51 +564,52 @@ return response;
         }
 
         
-        async ask(message) {
-            let response = this.respond(message);
-            try {
-                if (!this.loaded) {
-                await this.load();
-            }
 
-            message = String(message || "").trim();
+async ask(message) {
+    try {
+        await this.load();
 
-            if (!message) {
-                return "";
-            }
+        message = String(message || "").trim();
 
-            
-            this.learn(message, "user");
-
-            this.history.push({
-                role: "user",
-                content: message,
-                time: Date.now()
-            });
-            
-            if (response) {
-                this.learn(response, "assistant");
-            }
-
-            this.history.push({
-                role: "assistant",
-                content: response,
-                time: Date.now()
-            });
-
-            if (this.history.length > this.settings.maximumHistory) {
-                this.history.splice(
-                    0,
-                    this.history.length - this.settings.maximumHistory
-                );
-            }
-            } catch(x) {
-                this.learn(x, "errormsg");
-                return "error: " + x;
-            }
-
-            return response;
+        if (!message) {
+            return "";
         }
+
+        this.learn(message, "user");
+
+        this.history.push({
+            role: "user",
+            content: message,
+            time: Date.now()
+        });
+
+        let response = this.respond(message);
+
+        if (response) {
+            this.learn(response, "assistant");
+        }
+
+        this.history.push({
+            role: "assistant",
+            content: response,
+            time: Date.now()
+        });
+
+        if (this.history.length > this.settings.maximumHistory) {
+            this.history.splice(
+                0,
+                this.history.length - this.settings.maximumHistory
+            );
+        }
+
+        return response;
+
+    } catch (x) {
+        this.learn(String(x), "errormsg");
+        return "error: " + x;
+    }
+}
+
 
         
         train(text) {
