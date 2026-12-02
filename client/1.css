@@ -1,4 +1,8 @@
 @import url("https://hashpie.pages.dev/misc/classicroboto/style.css");
+@font-face {
+    font-family: Roachis;
+    src: url(/client/font/Roachis-Regular-20261201.ttf);
+}
 
 * {
     box-sizing: border-box;
@@ -371,4 +375,8 @@ ul.list>li {
 }
 ul.list>li>a {
   text-decoration: none;
+}
+
+.message.assistant>.content.bubble {
+    font-family: Roachis, 'Classic Roboto Light', Arial, Helvetica, system-ui, sans-serif
 }

@@ -423,7 +423,10 @@ async load() {
                 }
             }
 
-            return output.join(" ");
+            return output.join(" ")
+    .replace(/\s+([.,!?;:])/g, "$1")
+    .replace(/([([{])\s+/g, "$1")
+    .replace(/\s+([)\]}])/g, "$1");
         }
 
         
@@ -535,7 +538,10 @@ async load() {
             
             responseParts = [...new Set(responseParts)];
 
-            let response = responseParts.join(" ");
+            let response = responseParts.join(" ")
+    .replace(/\s+([.,!?;:])/g, "$1")
+    .replace(/([([{])\s+/g, "$1")
+    .replace(/\s+([)\]}])/g, "$1");
 
             
             const tokens = response.split(/\s+/);
@@ -559,6 +565,12 @@ if (response) {
         response.charAt(0).toUpperCase() +
         response.slice(1);
 }
+response = response
+    .replace(/\s+([.,!?;:])/g, "$1")
+    .replace(/([([{])\s+/g, "$1")
+    .replace(/\s+([)\]}])/g, "$1")
+    .replace(/\s{2,}/g, " ")
+    .trim();
 
 return response;
         }
