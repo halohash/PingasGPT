@@ -377,6 +377,6 @@ ul.list>li>a {
   text-decoration: none;
 }
 
-.message.assistant>.content.bubble {
+.message.assistant>.content>.bubble {
     font-family: Roachis, 'Classic Roboto Light', Arial, Helvetica, system-ui, sans-serif
 }
